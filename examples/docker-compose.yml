@@ -1,0 +1,34 @@
+# Example Docker Compose — web app + PostgreSQL database
+# Start:  docker compose up -d
+# Logs:   docker compose logs -f
+# Stop:   docker compose down        (add -v to also delete db data)
+#
+# WARNING: never commit real passwords. Use a .env file and
+# add .env to .gitignore. The password below is only an example.
+
+services:
+  web:
+    build: .
+    container_name: myapp-web
+    ports:
+      - "8000:8000"
+    environment:
+      MESSAGE: "Hello from Docker Compose!"
+      DATABASE_URL: postgres://appuser:example-password@db:5432/appdb
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    container_name: myapp-db
+    environment:
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: example-password
+      POSTGRES_DB: appdb
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  dbdata:
