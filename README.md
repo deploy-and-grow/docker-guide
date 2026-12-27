@@ -4,7 +4,7 @@
 
 Everything you need to start with Docker: what it is, how to **download and set it up on Windows, macOS, and Linux**, your first container, Dockerfile, volumes, networks, Docker Compose, **every Docker component explained with use cases and examples**, essential commands, and troubleshooting. No prior experience needed.
 
-**Free tools:** [Dockerfile Generator + more](https://deploy-and-grow.github.io/devops-daily-challenge/tools/) · **Daily practice:** [DevOps Daily Challenge](https://deploy-and-grow.github.io/devops-daily-challenge/)
+**🐳 Docker Series notes:** [Part 1 + Part 2](SERIES.md) · **Free tools:** [Dockerfile Generator + more](https://deploy-and-grow.github.io/devops-daily-challenge/tools/) · **Daily practice:** [DevOps Daily Challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · **All answers:** [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) · **Reels:** [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) (daily 1 PM problem, 7:30 PM DevOps IST)
 
 ---
 
