@@ -6,8 +6,8 @@
 
 | Part | Topic | Reel |
 |------|-------|------|
-| 1 | Image vs Container | Monday 7:30 PM IST |
-| 2 | Dockerfile line by line | Tuesday |
+| 1 | Image vs Container | Monday 7:30 PM IST — **live today** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 2 | Dockerfile line by line | Tuesday 7:30 PM IST |
 
 ---
 
