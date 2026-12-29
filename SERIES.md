@@ -7,8 +7,10 @@
 | Part | Topic | Reel |
 |------|-------|------|
 | 1 | Image vs Container | Monday 7:30 PM IST — **live** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
-| 2 | Dockerfile line by line | Tuesday 7:30 PM IST — **live today** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
-| 3 | Volumes | Wednesday 7:30 PM IST |
+| 2 | Dockerfile line by line | Tuesday 7:30 PM IST — **live** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 3 | Volumes | Wednesday 7:30 PM IST · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 4 | Networking | Thursday 7:30 PM IST · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 5 | Docker Compose | Friday 7:30 PM IST — **coming** |
 
 ---
 
@@ -80,4 +82,95 @@ Answer: **BAD** — it breaks the build cache: any small code change invalidates
 
 ---
 
-⭐ Star this repo · 📸 Follow [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) so Part 3 doesn't miss you
+## Part 3 — Volumes
+
+**Container delete = data delete?** A container's own writable layer is **temporary** — delete the container and everything written inside it is gone. A **volume** lives **outside** the container, managed by Docker, so the data survives container deletion and recreation.
+
+```bash
+docker volume create mydata          # create a named volume
+docker run -v mydata:/data myapp     # mount it at /data inside the container
+docker volume ls                     # list volumes
+docker volume inspect mydata         # where Docker stores it
+```
+
+| | Bind mount | Volume |
+|---|---|---|
+| What it is | A folder from your own computer | Storage Docker manages for you |
+| Example | `-v /home/user/app:/app` | `-v mydata:/data` |
+| Best for | Local development, live code edits | Databases and app data that must persist |
+
+Key points from the reel:
+
+- Container layer = temporary. Volume = outside the container, data stays safe.
+- Deleting the container does **not** delete its named volumes.
+- `docker compose down -v` and `docker volume rm` **do** delete volume data — careful.
+
+### 🎯 Part 3 Challenge
+
+> **Volume bhi delete kar diya, to data wapas aayega?** (`docker volume rm mydata`)
+
+Answer: **NO** — unless you have a backup. `docker volume rm mydata` permanently removes the volume and its data; Docker does not keep a recycle bin for it. Deleting the container alone keeps the volume safe, but deleting the volume itself deletes the data. Backup first if it matters. Full answer on the [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
+
+---
+
+## Part 4 — Networking
+
+**Container A can't reach B. Why?** Usually because the app is calling `localhost` — and inside a container, `localhost` means **that container itself**, not the other one.
+
+```bash
+docker network create mynet                       # one custom network
+docker run -d --name db --network mynet postgres  # database container named db
+docker run -d --name app --network mynet -p 8080:80 myapp
+# inside app: ping db   /   host = db
+```
+
+Key points from the reel:
+
+- Put both containers on the **same custom (user-defined) network**.
+- Call the other container **by name** — Docker's built-in DNS turns the name into its IP (`ping db`, `host = db`).
+- The default bridge network does not give you this name resolution — use a custom network.
+- Access from outside the host still needs a published port: `-p 8080:80`.
+- **Yaad rakho: andar naam, bahar port** — inside: name, outside: port.
+
+### 🎯 Part 4 Challenge
+
+> **App container me `host = localhost:5432` par database connect nahi ho raha, host me kya likhoge?**
+
+Answer: use the database container/service name — **`host = db`** (i.e. `db:5432`) — with both containers on the same custom network. `localhost` inside the app container points to the app container itself, not the database. Full answer on the [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
+
+---
+
+## Part 5 — Docker Compose (coming Friday)
+
+**One file, whole app.** Instead of long `docker run` commands for every container, Compose describes all your services — app, database, cache — in one `docker-compose.yml`, and starts them together on one network where they reach each other by service name (Part 4, automated).
+
+```yaml
+services:
+  app:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      - DB_HOST=db        # service name = hostname, like Part 4
+    depends_on:
+      - db
+  db:
+    image: postgres
+    volumes:
+      - mydata:/var/lib/postgresql/data   # Part 3 volumes, declared
+volumes:
+  mydata:
+```
+
+```bash
+docker compose up -d     # start everything
+docker compose ps        # see services
+docker compose logs -f   # follow logs
+docker compose down      # stop (add -v only if you mean to delete volume data!)
+```
+
+Part 5 reel: **Friday 7:30 PM IST** on [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) — follow so it doesn't miss you. Full notes land here with the reel.
+
+---
+
+⭐ Star this repo · 📸 Follow [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) so Part 5 (Compose, Friday) doesn't miss you
