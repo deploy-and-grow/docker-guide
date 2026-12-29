@@ -6,8 +6,9 @@
 
 | Part | Topic | Reel |
 |------|-------|------|
-| 1 | Image vs Container | Monday 7:30 PM IST — **live today** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
-| 2 | Dockerfile line by line | Tuesday 7:30 PM IST |
+| 1 | Image vs Container | Monday 7:30 PM IST — **live** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 2 | Dockerfile line by line | Tuesday 7:30 PM IST — **live today** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 3 | Volumes | Wednesday 7:30 PM IST |
 
 ---
 
@@ -33,8 +34,7 @@ Key points from the reel:
 
 > **Container stops. Does your data inside it survive?**
 
-Answer next day in the Instagram Story, then on the [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
-Hint to think about: where does the data actually live — inside the container, or outside it?
+Answer: without a **volume**, data inside the container is lost when it is removed; with a volume, data survives. Full answer on the [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
 
 ---
 
@@ -74,7 +74,9 @@ Generate a ready Dockerfile for Node / Python / Java / Go with the free [Dockerf
 
 ### 🎯 Part 2 Challenge
 
-Coming with the Tuesday reel — comment your answer there, solution next day in Story + [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
+> **`COPY . .` before `pip install` — good or bad? Why?**
+
+Answer: **BAD** — it breaks the build cache: any small code change invalidates that layer, so `pip install` reruns fully on every build. Fix: copy `requirements.txt` first, `RUN pip install`, then `COPY . .`. Full answer on the [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
 
 ---
 
