@@ -8,8 +8,8 @@
 |------|-------|------|
 | 1 | Image vs Container | Monday 7:30 PM IST — **live** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 | 2 | Dockerfile line by line | Tuesday 7:30 PM IST — **live** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
-| 3 | Volumes | Wednesday 7:30 PM IST — **today** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
-| 4 | Networking | Thursday 7:30 PM IST · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 3 | Volumes | Wednesday 7:30 PM IST — **live** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 4 | Networking | Thursday 7:30 PM IST — **today** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) |
 | 5 | Docker Compose | Friday 7:30 PM IST — **coming** |
 
 ---
@@ -136,7 +136,7 @@ Key points from the reel:
 
 > **App container me `host = localhost:5432` par database connect nahi ho raha, host me kya likhoge?**
 
-Answer: use the database container/service name — **`host = db`** (i.e. `db:5432`) — with both containers on the same custom network. `localhost` inside the app container points to the app container itself, not the database. Full answer on the [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
+Answer tomorrow in Story, then on the [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
 
 ---
 
