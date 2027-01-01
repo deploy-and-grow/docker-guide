@@ -9,8 +9,8 @@
 | 1 | Image vs Container | Monday 7:30 PM IST — **live** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 | 2 | Dockerfile line by line | Tuesday 7:30 PM IST — **live** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 | 3 | Volumes | Wednesday 7:30 PM IST — **live** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
-| 4 | Networking | Thursday 7:30 PM IST — **live** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) |
-| 5 | Docker Compose | Friday 7:30 PM IST — **today** |
+| 4 | Networking | Thursday 7:30 PM IST — **live** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
+| 5 | Docker Compose | Friday 7:30 PM IST — **live** · [reel](https://www.instagram.com/reel/Dhp9bZgvDlx/) · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) |
 | 6 | Image size | Saturday 8:30 PM IST — **coming** |
 
 ---
@@ -104,7 +104,7 @@ Key points from the reel:
 
 - Container layer = temporary. Volume = outside the container, data stays safe.
 - Deleting the container does **not** delete its named volumes.
-- `docker compose down -v` and `docker volume rm` **do** delete volume data — careful.
+- Careful with volume-removing commands — Part 5 challenge covers one of them.
 
 ### 🎯 Part 3 Challenge
 
@@ -137,11 +137,11 @@ Key points from the reel:
 
 > **App container me `host = localhost:5432` par database connect nahi ho raha, host me kya likhoge?**
 
-Answer today in Story, then on the [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
+Answer on the [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
 
 ---
 
-## Part 5 — Docker Compose (today Friday)
+## Part 5 — Docker Compose (live)
 
 **One file, whole app.** Instead of long `docker run` commands for every container, Compose describes all your services — app, database, cache — in one `docker-compose.yml`, and starts them together on one network where they reach each other by service name (Part 4, automated).
 
@@ -167,10 +167,10 @@ volumes:
 docker compose up -d     # start everything
 docker compose ps        # see services
 docker compose logs -f   # follow logs
-docker compose down      # stop (add -v only if you mean to delete volume data!)
+docker compose down      # stop everything
 ```
 
-Part 5 reel: **today, Friday 7:30 PM IST** on [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) — follow so it doesn't miss you.
+Part 5 reel: **live** — [watch it on Instagram](https://www.instagram.com/reel/Dhp9bZgvDlx/). Part 6 (image size) Saturday 8:30 PM IST — follow [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) so it doesn't miss you.
 
 ### 🎯 Part 5 Challenge
 
@@ -180,4 +180,4 @@ Answer tomorrow in Story, then on the [Answers page](https://deploy-and-grow.git
 
 ---
 
-⭐ Star this repo · 📸 Follow [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) so Part 5 (Compose, today Friday) doesn't miss you
+⭐ Star this repo · 📸 Follow [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) so Part 6 (image size, Saturday) doesn't miss you
