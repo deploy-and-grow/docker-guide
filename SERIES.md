@@ -11,7 +11,8 @@
 | 3 | Volumes | Wednesday 7:30 PM IST — **live** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 | 4 | Networking | Thursday 7:30 PM IST — **live** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) · [answer](https://deploy-and-grow.github.io/devops-daily-challenge/answers/) |
 | 5 | Docker Compose | Friday 7:30 PM IST — **live** · [reel](https://www.instagram.com/reel/Dhp9bZgvDlx/) · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) |
-| 6 | Image size | Saturday 8:30 PM IST — **coming** |
+| 6 | Image size | Saturday 8:30 PM IST — **today** · [challenge](https://deploy-and-grow.github.io/devops-daily-challenge/) |
+| 7 | Healthcheck | Sunday 8:30 PM IST — **coming** |
 
 ---
 
@@ -170,14 +171,50 @@ docker compose logs -f   # follow logs
 docker compose down      # stop everything
 ```
 
-Part 5 reel: **live** — [watch it on Instagram](https://www.instagram.com/reel/Dhp9bZgvDlx/). Part 6 (image size) Saturday 8:30 PM IST — follow [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) so it doesn't miss you.
+Part 5 reel: **live** — [watch it on Instagram](https://www.instagram.com/reel/Dhp9bZgvDlx/). Part 6 (image size) today Saturday 8:30 PM IST — follow [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) so it doesn't miss you.
 
 ### 🎯 Part 5 Challenge
 
 > **`docker compose down -v` — data safe ya gone?**
 
-Answer tomorrow in Story, then on the [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
+Answer in today's (Saturday) 12 PM Story, then on the [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
 
 ---
 
-⭐ Star this repo · 📸 Follow [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) so Part 6 (image size, Saturday) doesn't miss you
+---
+
+## Part 6 — Image Size (today)
+
+**Image 1.2GB ki hai — 80MB kaise hogi?** Teen moves yaad rakho:
+
+1. **Slim / alpine base** — poora bada OS mat ghusao; chhota base image lo.
+2. **Multi-stage build** — build tools pehle stage me rahenge, final image me sirf app/runtime jayegi.
+3. **`.dockerignore` + fewer layers** — faltu files aur cache image ke andar nahi jayenge.
+
+```dockerfile
+# Stage 1: build
+FROM node:20 AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+# Stage 2: final image — only the built app
+FROM node:20-alpine
+WORKDIR /app
+COPY --from=build /app/dist ./dist
+CMD ["node", "dist/server.js"]
+```
+
+Part 6 reel: **today Saturday 8:30 PM IST** on [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/). Part 7 (Healthcheck) Sunday 8:30 PM IST — follow so it doesn't miss you.
+
+### 🎯 Part 6 Challenge
+
+> **Image huge hai kyunki build tools + cache andar hain — ek fix sabse zyada size kam karega, kaunsa aur kyun?**
+
+Answer Sunday in Story, then on the [Answers page](https://deploy-and-grow.github.io/devops-daily-challenge/answers/).
+
+---
+
+⭐ Star this repo · 📸 Follow [@deploy.and.grow](https://www.instagram.com/deploy.and.grow/) so Part 7 (Healthcheck, Sunday) doesn't miss you
